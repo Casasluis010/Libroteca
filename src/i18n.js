@@ -62,6 +62,10 @@ export const TRADUCCIONES = {
     atajosTeclado: 'Atajos de teclado',
     atajoBuscar: '/ para buscar',
     atajoCerrar: 'Esc para cerrar ventanas',
+    iniciarSesion: 'Iniciar sesión',
+    cerrarSesion: 'Cerrar sesión',
+    crearCuenta: 'Crear cuenta',
+    cuentaLocal: 'Cuenta local',
   },
   en: {
     tituloApp: 'My Library',
@@ -122,6 +126,11 @@ export const TRADUCCIONES = {
     atajosTeclado: 'Keyboard shortcuts',
     atajoBuscar: '/ to search',
     atajoCerrar: 'Esc to close windows',
+    iniciarSesion: 'Sign in',
+    cerrarSesion: 'Sign out',
+    crearCuenta: 'Create account',
+    cuentaLocal: 'Local account',
+    
   },
 };
 

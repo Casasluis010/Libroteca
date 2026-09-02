@@ -23,6 +23,8 @@ import Collage from './Collage.jsx';
 import YoDelPasado from './YoDelPasado.jsx';
 import Compartido from './Compartido.jsx';
 import SonidoAmbiente from './components/SonidoAmbiente.jsx';
+import Auth from './Auth.jsx';
+import { useAuth } from './context/AuthContext.jsx';
 
 const hoyISO = () => new Date().toISOString().slice(0, 10);
 
@@ -31,16 +33,38 @@ const hoyISO = () => new Date().toISOString().slice(0, 10);
 function BarraNav() {
   const { temaEfectivo, alternarTema } = useTema();
   const { idioma, alternarIdioma, t } = useIdioma();
+  const { usuarioActual, sesionIniciada, cerrarSesion } = useAuth();
 
   return (
     <div
       className="sticky top-0 z-40 flex justify-end items-center gap-2 px-4 md:px-6 py-2.5
                  bg-ink/90 backdrop-blur-sm border-b border-white/5"
     >
+      {sesionIniciada ? (
+        <button
+          onClick={cerrarSesion}
+          className="h-9 px-3 rounded-full bg-white/[0.06] border border-white/10 hover:border-gold/50 hover:text-gold
+                    flex items-center gap-1.5 justify-center text-muted transition-colors text-xs font-medium"
+          title={t('cerrarSesion')}
+        >
+          <span className="hidden sm:inline">{usuarioActual?.nombre}</span>
+          <span aria-hidden="true">↪</span>
+        </button>
+      ) : (
+        <Link
+          to="/login"
+          className="h-9 px-3 rounded-full bg-white/[0.06] border border-white/10 hover:border-gold/50 hover:text-gold
+                    flex items-center justify-center text-muted transition-colors text-xs font-medium"
+          title={t('iniciarSesion')}
+        >
+          {t('iniciarSesion')}
+        </Link>
+      )}
+
       <button
         onClick={alternarIdioma}
         className="h-9 px-2.5 rounded-full bg-white/[0.06] border border-white/10 hover:border-gold/50 hover:text-gold
-                   flex items-center justify-center text-muted transition-colors text-xs font-bold tracking-wide"
+                  flex items-center justify-center text-muted transition-colors text-xs font-bold tracking-wide"
         aria-label={t('idioma')}
         title={t('idioma')}
       >
@@ -49,7 +73,7 @@ function BarraNav() {
       <button
         onClick={alternarTema}
         className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 hover:border-gold/50 hover:text-gold
-                   flex items-center justify-center text-muted transition-colors"
+                  flex items-center justify-center text-muted transition-colors"
         aria-label={t('cambiarTema')}
         title={t('cambiarTema')}
       >
@@ -58,7 +82,7 @@ function BarraNav() {
       <Link
         to="/listas"
         className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 hover:border-gold/50 hover:text-gold
-                   flex items-center justify-center text-muted transition-colors"
+                  flex items-center justify-center text-muted transition-colors"
         aria-label={t('misListas')}
         title={t('misListas')}
       >
@@ -67,7 +91,7 @@ function BarraNav() {
       <Link
         to="/perfil"
         className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 hover:border-gold/50 hover:text-gold
-                   flex items-center justify-center text-muted transition-colors"
+                  flex items-center justify-center text-muted transition-colors"
         aria-label={t('perfil')}
         title={t('perfil')}
       >
@@ -76,7 +100,7 @@ function BarraNav() {
       <Link
         to="/configuracion"
         className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 hover:border-gold/50 hover:text-gold
-                   flex items-center justify-center text-muted transition-colors"
+                  flex items-center justify-center text-muted transition-colors"
         aria-label={t('configuracion')}
         title={t('configuracion')}
       >
@@ -86,8 +110,6 @@ function BarraNav() {
   );
 }
 
-// Lomos de libros decorativos detrás del título: dan profundidad con un
-// parallax sutil que sigue el mouse, como una estantería vista de reojo.
 const LOMOS = [
   { color: '#2f6f5e', prof: 0.6 },
   { color: '#cba135', prof: 1.2 },
@@ -925,6 +947,10 @@ export default function App() {
         />
         <Route path="/yo-del-pasado" element={<YoDelPasado />} />
         <Route path="/compartido" element={<Compartido />} />
+        
+        <Route path="/login" element={<Auth />} />
+
+        <Route path="/registro" element={<Auth />} />
       </Routes>
       <SonidoAmbiente />
     </>
